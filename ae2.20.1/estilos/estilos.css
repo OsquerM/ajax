@@ -1,0 +1,340 @@
+:root {
+    --primary-color:#0763e3;
+    --secondary-color:#ecf0f1;
+    --accent-color:#f4d9a0;
+    --font-family:'Open Sans',sans-serif;
+}
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    font-family:var(--font-family);
+    background:var(--secondary-color);
+    color:#333;
+}
+
+/* HEADER */
+
+.main-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 30px;
+    background:var(--primary-color);
+    color:white;
+}
+
+.logo{
+    display:flex;
+    justify-content:space-between;
+    width:100%;
+    align-items:center;
+}
+
+.logo img{height:50px}
+
+.menu{
+    display:flex;
+    gap:20px;
+}
+
+.menu a{
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.menu a:hover{color:#b22222}
+
+/* FOOTER */
+
+.main-footer{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 30px;
+    background:var(--primary-color);
+    color:white;
+}
+
+.footer-right .social{
+    display:flex;
+    align-items:center;
+    margin-left:10px;
+}
+
+.footer-right .icon{margin-right:5px}
+
+/* CTA */
+
+.cta-container{
+    height:700px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    overflow:hidden;
+}
+
+.parallax{
+    background:url('../imagenes/fondo.jpg') center/cover;
+    width:100%;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    text-shadow:2px 2px 5px rgba(0,0,0,.7);
+    animation:parallaxZoom 12s ease-in-out infinite alternate;
+}
+
+@keyframes parallaxZoom{
+    from{transform:scale(1)}
+    to{transform:scale(1.15) translateY(-20px)}
+}
+
+/* BOTONES */
+
+.language-buttons{margin-top:20px}
+
+.btn-lang{
+    display:inline-flex;
+    align-items:center;
+    margin:0 10px;
+    padding:10px 20px;
+    background:yellow;
+    color:black;
+    text-decoration:none;
+    font-weight:bold;
+    border-radius:5px;
+    animation:pulse 2s infinite;
+    transition:.3s;
+}
+
+.btn-lang img{height:20px;margin-right:10px}
+
+.btn-lang:hover{
+    background:white;
+    color:var(--primary-color);
+    transform:scale(1.05);
+}
+
+@keyframes pulse{
+    50%{transform:scale(1.05)}
+}
+
+/* CONTENIDO */
+
+.content{
+    display:flex;
+    justify-content:space-around;
+    flex-wrap:wrap;
+    margin:20px;
+}
+
+.section-box{
+    flex:1 1 300px;
+    padding:20px;
+    margin:10px;
+    background:var(--accent-color);
+    text-align:center;
+}
+
+/* TITULOS */
+
+h2{
+    text-align:center;
+    margin-bottom:25px;
+    font-size:clamp(1.4rem,3vw,2.2rem);
+}
+
+/* PLATOS + VINOS */
+
+.platos-container,
+.vinos-container{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:20px;
+}
+
+.plato,
+.vino{
+    background:black;
+    color:white;
+    padding:10px;
+    text-align:center;
+    transition:.3s;
+}
+
+/* PLATOS */
+
+.plato{
+    flex:1 1 200px;
+}
+
+.plato:hover{transform:scale(1.1)}
+
+.plato img{
+    width:100%;
+    height:120px;
+    object-fit:cover;
+    margin-bottom:10px;
+}
+
+.categoria{
+    background-color: var(--accent-color);
+    padding: 25px 15px;
+    margin-bottom: 40px;
+    border-radius: 8px;
+}
+
+/* VINOS */
+
+.vinos-container{max-width:460px;margin:auto}
+
+.vino{
+    flex:0 0 220px;
+}
+
+.vino:hover{transform:scale(1.05)}
+
+.vino img{
+    width:200px;
+    height:120px;
+    object-fit:cover;
+    margin:0 auto 10px;
+}
+
+/* RESPONSIVE PLATOS */
+
+@media(min-width:1200px){
+    .plato{flex:1 1 calc(25% - 20px)}
+}
+
+@media(max-width:1199px) and (min-width:901px){
+    .plato{flex:1 1 calc(33.333% - 20px)}
+}
+
+@media(max-width:900px) and (min-width:601px){
+    .plato{flex:1 1 calc(50% - 20px)}
+}
+
+@media(max-width:600px){
+    .plato{flex:1 1 100%}
+    .vino{flex:0 0 100%}
+    .vino img{width:100%}
+}
+
+/* CONTACTO */
+
+.contact-container{
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+.mapa,
+.reserva-form{
+    flex:1 1 300px;
+}
+
+.reserva-form{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.reserva-form input,
+.reserva-form select{
+    padding:5px;
+    border-radius:4px;
+    border:1px solid #ccc;
+}
+
+.reserva-form button{
+    background:var(--primary-color);
+    border:none;
+    padding:10px;
+    color:white;
+    font-weight:bold;
+    border-radius:5px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.reserva-form button:hover{
+    background:#0053c8;
+    transform:scale(1.05);
+}
+
+/* LANDING */
+
+.icon-main{
+    display:flex;
+    justify-content:center;
+    margin:60px 0 80px;
+}
+
+.icon-menu-container{
+    display:flex;
+    gap:60px;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+.icon-menu{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    color:white;
+    text-decoration:none;
+    text-shadow:2px 2px 5px rgba(0,0,0,.6);
+    transition:.2s;
+}
+
+.icon-menu img{
+    width:90px;
+    height:90px;
+    transition:.3s;
+}
+
+.icon-menu:hover img{transform:scale(1.15)}
+.icon-menu:hover{transform:scale(1.1);color:#ffcc00}
+
+/* RESPONSIVE GENERAL */
+
+@media(max-width:720px){
+    .main-header{flex-direction:column}
+    .content{flex-direction:column}
+    .icon-menu-container{flex-direction:column;gap:30px}
+}
+ /* Botón de carta */
+.temporales-container {
+    display: flex;
+    justify-content: center; /* Centrado horizontal */
+    width: 100%;             /* Ocupa todo el ancho */
+    margin: 30px 0;          /* Separación arriba y abajo */
+}
+
+#btn-temporales {
+    padding: 12px 25px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 6px;
+    background-color: var(--primary-color);
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+#btn-temporales:hover {
+    background-color: #0053c8;
+    transform: scale(1.05);
+}
